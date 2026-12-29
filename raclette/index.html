@@ -533,7 +533,8 @@ const serviceRoot = ['localhost','127.0.0.1'].includes(location.hostname) ? loca
 const matchRoom=location.hash.match(/^#liste=([a-f0-9]{48})$/);
 const shareKey=matchRoom?.[1]||null;
 const inGroup=!!shareKey;
-const linkAddress=serviceRoot+'/#liste='+shareKey;
+const linkBase='https://alftanner2000.github.io/Einkaufsliste/raclette/';
+const linkAddress=linkBase+'#liste='+shareKey;
 const invalidRoom=location.hash.startsWith('#liste')&&!inGroup;
 const selectedKey=location.hash;
 window.addEventListener('hashchange',()=>{if(location.hash!==selectedKey)location.reload()});
@@ -551,7 +552,7 @@ function message(text,kind){
   box.hidden=kind!=='alert';
   if(kind==='alert'){
     box.textContent=remoteVersion===-1?'Die gemeinsame Liste konnte noch nicht geladen werden. Die Verbindung wird erneut versucht.':dirty?'Deine Änderungen sind noch nicht bei den anderen angekommen. Lass die Seite bis zur Bestätigung geöffnet.':'Verbindung unterbrochen. Die Liste wird automatisch neu geladen.';
-    if(location.origin!==serviceRoot){
+    if(location.origin!==new URL(linkBase).origin){
       const open=document.createElement('a');open.href=linkAddress;open.textContent='Gemeinsame Liste direkt öffnen';box.append(' ',open);
     }
   }
@@ -630,8 +631,8 @@ function showRoom(){
 function launch(){
   $('#join').onclick=showRoom;
   $('#createRoom').onclick=()=>{
-    const link=serviceRoot+'/#liste='+randomId(24);
-    if(location.origin===serviceRoot)sessionStorageSet('raclette.showLink','1');
+    const link=linkBase+'#liste='+randomId(24);
+    if(location.origin===new URL(linkBase).origin)sessionStorageSet('raclette.showLink','1');
     window.location.assign(link);
   };
   $('#copyRoom').onclick=async()=>{
